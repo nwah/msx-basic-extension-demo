@@ -2,7 +2,9 @@ CHPUT   equ 0x00A2
 PROCNM  equ 0xFD89
 
         extern _hi_from_c
+
         public call_handler
+        public _puts
 
 command_list:
        	defb "HI",0
@@ -52,7 +54,7 @@ _callde:
 _hi:
     	push hl
         ld  hl, hi_msg
-        call puts
+        call _puts
         pop hl
         ret
 
@@ -61,16 +63,16 @@ hi_msg: db "Yo!",0
 _bye:
 		push hl
         ld  hl, bye_msg
-        call puts
+        call _puts
         pop hl
         ret
 
 bye_msg: db "Later!",0
 
-puts:
+_puts:
 		ld  a, (hl)
         cp  0
         ret z
         call CHPUT
         inc hl
-        jr  puts
+        jr  _puts
